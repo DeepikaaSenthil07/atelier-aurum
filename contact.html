@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Atelier Aurum</title>
+<link href="vendor/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet"></head><body>
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark"><div class="container">
+<a class="navbar-brand brand" href="index.html">ATELIER AURUM</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv"><span class="navbar-toggler-icon"></span></button>
+<div id="nv" class="collapse navbar-collapse justify-content-end"><ul class="navbar-nav gap-lg-4">
+<li class="nav-item"><a class="nav-link" href="index.html#build">Process</a></li>
+<li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+<li class="nav-item"><a class="nav-link gold" href="ai-studio.html">AI Studio</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li></ul></div></div></nav>
+<main class="container py-6 mt-5"><div class="row g-5"><div class="col-lg-5"><p class="eyebrow">Contact</p><h1>Let us draw <em>yours</em>.</h1>
+<p class="lead-s">Tell us about the space. We reply within two working days.</p><p class="mt-4 small">studio@atelieraurum.example</p></div>
+<div class="col-lg-7"><form id="f" class="row g-4">
+<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY"><input type="hidden" name="subject" value="New enquiry: Atelier Aurum">
+<div class="col-md-6"><input class="form-control" name="name" placeholder="Name" required></div>
+<div class="col-md-6"><input class="form-control" type="email" name="email" placeholder="Email" required></div>
+<div class="col-md-6"><select class="form-select form-control" name="type"><option class="text-dark">New build</option><option class="text-dark">Renovation</option><option class="text-dark">Single room</option></select></div>
+<div class="col-md-6"><input class="form-control" name="budget" placeholder="Budget range"></div>
+<div class="col-12"><textarea class="form-control" name="message" rows="4" placeholder="About your project" required></textarea></div>
+<div class="col-12"><button class="btn btn-gold">Send enquiry</button> <span id="msg" class="ms-3 small gold"></span></div></form></div></div></main>
+<footer class="text-center py-5 small">© Atelier Aurum</footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/room.js"></script><script>
+const ACCESS_KEY='09e063f9-8a26-43ae-a3a2-39d9cab4c5eb'; // <-- the only place you need to paste your key
+const f=document.getElementById('f'),msg=document.getElementById('msg'),E=f.elements;
+E.access_key.value=ACCESS_KEY;
+const q=new URLSearchParams(location.search);
+if(q.get('area')){E.budget.value=q.get('est');E.type.value='New build';
+ E.message.value=`Project: ${q.get('area')} m², ${q.get('rooms')} rooms, ${q.get('finish')} finish.\nEstimated range: ${q.get('est')}.\n\n`}
+f.addEventListener('submit',async e=>{e.preventDefault();
+ if(ACCESS_KEY.startsWith('PASTE_')){msg.textContent='Paste your Web3Forms key into contact.html first.';return}
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});const j=await r.json();
+ msg.textContent=j.success?'Thank you. We will be in touch.':('Not sent: '+(j.message||'unknown error'));
+ if(j.success){f.reset();E.access_key.value=ACCESS_KEY}}catch{msg.textContent='Network error.'}});
+</script>
+</body></html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Studio | Atelier Aurum</title>
+<link href="vendor/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet"></head>
+<body>
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark"><div class="container">
+<a class="navbar-brand brand" href="index.html">ATELIER AURUM</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv"><span class="navbar-toggler-icon"></span></button>
+<div id="nv" class="collapse navbar-collapse justify-content-end"><ul class="navbar-nav gap-lg-4">
+<li class="nav-item"><a class="nav-link" href="index.html#build">Process</a></li>
+<li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+<li class="nav-item"><a class="nav-link gold" href="ai-studio.html">AI Studio</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li></ul></div></div></nav>
+<main class="container py-6">
+ <p class="eyebrow">AI Studio</p><h1 class="mb-3">Read your room.</h1>
+ <p class="lead-s">Runs entirely in your browser with TensorFlow.js. Your photo is never uploaded.</p>
+ <label class="drop d-block text-center mb-4" for="file">Click to choose a room photo</label>
+ <input type="file" id="file" accept="image/*" hidden>
+ <div class="row g-4">
+  <div class="col-lg-7">
+   <div class="position-relative d-inline-block mw-100"><img id="img" class="img-fluid d-none"><canvas id="boxes" class="position-absolute top-0 start-0 w-100 h-100"></canvas></div>
+  </div>
+  <div class="col-lg-5">
+   <h2 class="h4">Style match</h2><div id="styles" class="mb-4"></div><h2 class="h4">Palette</h2><div id="palette" class="d-flex flex-wrap gap-2 mb-4"></div>
+   <h2 class="h4">Detected items</h2><p id="status" class="text-muted">Waiting for a photo.</p><ul id="items"></ul>
+   <p id="tips" class="gold"></p>
+  </div></div>
+<hr class="my-5"><div class="row g-4"><div class="col-lg-5"><h2>Budget estimator</h2><p class="lead-s">An indicative range from a small regression model trained on assumed data.</p></div>
+<div class="col-lg-7"><div class="row g-3"><div class="col-md-4"><label class="small">Area (m²)</label><input id="ba1" class="form-control" type="number" value="120" min="20"></div>
+<div class="col-md-4"><label class="small">Rooms</label><input id="ba2" class="form-control" type="number" value="4" min="1"></div>
+<div class="col-md-4"><label class="small">Finish</label><select id="ba3" class="form-select form-control"><option value="0" class="text-dark">Refined</option><option value="1" class="text-dark">Luxury</option><option value="2" class="text-dark">Bespoke</option></select></div></div>
+<p class="h2 mt-4 gold" id="bout"></p><p class="small text-muted">Indicative estimate in USD, not a quotation.</p>
+<a id="quote" class="btn btn-gold" href="contact.html">Request a quote with these numbers</a></div></div></main>
+<script src="vendor/tf.min.js"></script>
+<script src="vendor/coco-ssd.min.js"></script>
+<script src="js/room.js"></script>
+<script src="js/ai-studio.js"></script>
+<script src="vendor/bootstrap.bundle.min.js"></script></body></html>
